@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на консультацию — психолог Зоя Мерцалова</title>
+    <style>
+        /* Спокойные, доверительные цвета */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #343a40;
+            --accent-color: #5c7c8a; /* Спокойный серо-синий */
+            --light-accent: #e9ecef;
+            --white: #ffffff;
+            --button-hover: #4a6570;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            background-color: #ddd; /* Заглушка, пока нет фото */
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #6c757d;
+        }
+
+        section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--light-accent);
+            padding-bottom: 10px;
+        }
+
+        .offer-box {
+            background-color: #eef5f7;
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .price {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .contacts a {
+            color: var(--accent-color);
+            text-decoration: none;
+            display: block;
+            margin: 5px 0;
+        }
+
+        .contacts a:hover {
+            text-decoration: underline;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea, select {
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--button-hover);
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9em;
+        }
+
+        .checkbox-container input {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <!-- Сюда потом добавим твою фотографию -->
+        <img src="photo.jpg" alt="Зоя Мерцалова" class="profile-photo">
+        <h1>Зоя Мерцалова</h1>
+        <p class="subtitle">Психолог. Онлайн по всему миру.</p>
+    </header>
+
+    <section>
+        <h2>Обо мне</h2>
+        <p>Психология — моя большая любовь и миссия. Я помогаю людям прорабатывать глубинные сценарии, чтобы они стали по-настоящему свободными. Я верю в изменения и вижу их каждый день!</p>
+    </section>
+
+    <section>
+        <h2>Условия работы</h2>
+        <div class="offer-box">
+            <p><strong>1. Первая сессия (50 минут) — абсолютно бесплатно.</strong></p>
+            <p><strong>2. Далее — всего 1000 ₽ за встречу</strong> (цена актуальна до 31.08.2026).</p>
+            <p><em>Эта сумма не покрывает и малой доли моего времени и обучения, но она необходима. Почему? Потому что если не заплатишь — не ценишь. А если не ценишь — не работаешь, не делаешь "домашние задания" и не доходишь до сути. Оплата здесь — это ваше согласие на серьезные перемены.</em></p>
+            <p>Я гарантирую анонимность и конфиденциальность.</p>
+        </div>
+        <p style="margin-top: 15px;">Оплата сессии производится переводом по номеру телефона сразу после встречи.</p>
+    </section>
+
+    <section>
+        <h2>Запись на консультацию</h2>
+        <form id="bookingForm">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <input type="email" name="email" placeholder="Email" required>
+            
+            <select name="messenger" required>
+                <option value="" disabled selected>Выберите мессенджер для связи</option>
+                <option value="Telegram">Telegram</option>
+                <option value="MAX">MAX</option>
+            </select>
+
+            <textarea name="comment" placeholder="С чем обращаетесь? (кратко)" rows="3"></textarea>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="consent" required>
+                <label for="consent">Я даю <a href="https://mertsalowa.ru/person/" target="_blank">согласие</a> на обработку персональных данных.</label>
+            </div>
+
+            <button type="submit">Записаться</button>
+        </form>
+    </section>
+
+    <section class="contacts">
+        <h2>Контакты</h2>
+        <p>Телефон: <a href="tel:89538128557">8 (953) 812-85-57</a></p>
+        <p>Сайт: <a href="https://mertsalowa.ru/" target="_blank">mertsalowa.ru</a></p>
+        <p>ВКонтакте: <a href="https://vk.com/zoja_mertsalowa" target="_blank">vk.com/zoja_mertsalowa</a></p>
+        <p>MAX: <a href="https://max.ru/u/f9LHodD0cOLEBxbMaIsWPtHazKe4cXK3mE14s9BEVP491n4K5pjhQU07O7A" target="_blank">Профиль в MAX</a></p>
+    </section>
+</div>
+
+<script>
+    // Пока форма просто показывает сообщение. Позже мы подключим отправку в Telegram.
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Спасибо! Ваша заявка принята. Я свяжусь с вами в указанном мессенджере.');
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
